@@ -9,7 +9,7 @@
 
 一个**简约文艺风格的多语言个人门户型博客**：四个内容方向（Tech / Life / Knowledge / Thought），八个页面（Home / Blog / Projects / Knowledge / About / Gallery / Moments / Guestbook），四种语言（`zh-CN` / `zh-TW` / `en` / `ja`），技术栈为 Astro + TypeScript + Markdown/MDX + Content Collections，托管在 GitHub Pages，评论用 Waline（独立外部服务）。默认不引入前端框架。
 
-**当前阶段**：Phase 10 已完成（SEO/隐私/安全）。⚠️ 评论启用被 `@waline/client` 的 critical 漏洞阻塞（TD-35）。剩余 Phase 12（最终验收）。
+**当前阶段**：Phase 12 静态验收已通过（[报告](../plans/completed/012-final-acceptance.md)）；Lighthouse、真机离线、读屏实测待浏览器环境。评论启用仍被 TD-35 阻塞。
 
 ## 2. 领域与权威文档
 

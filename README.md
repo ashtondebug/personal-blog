@@ -11,11 +11,11 @@
 
 ## 当前状态
 
-**Phase 10：SEO / 隐私 / 安全（已完成）**——`meta keywords`、OG/Twitter 卡片、`robots.txt`、`sitemap.xml`（含 hreflang alternate）、搜索页 `noindex`，以及构建产物的安全自动检查（外链属性、混合内容、内联事件、第三方脚本）。
+**Phase 12：静态验收已通过**——文档链接、i18n、对比度、安全基线、静态无障碍、站内链接（978 条）、构建与线上冒烟全部有证据；产物体积 1.56 MB（零文章）。剩余 Lighthouse、真机离线与读屏实测需要在有浏览器的机器上跑（[验收报告](plans/completed/012-final-acceptance.md)）。
 
-⚠️ **依赖审计发现阻塞项**：`@waline/client <= 3.16.2` 存在 critical 存储型 XSS（GHSA-crj3-q72p-ggqm），无修复版本。评论服务端未配置时不受影响；**启用评论前必须先解决**（[详情](plans/completed/011-phase-10-seo-privacy-security.md)）。
+⚠️ **评论仍被阻塞**：`@waline/client <= 3.16.2` 存在 critical 存储型 XSS（GHSA-crj3-q72p-ggqm），无修复版本；评论服务端也未选型。两者应一起决策（[详情](plans/completed/011-phase-10-seo-privacy-security.md)）。
 
-此前已完成：八大页面、搜索、TOC/进度/分享、灯箱/热力图/时间轴、PWA、评论前端、首页二次元主视觉（打字机句子）。**剩余**：Phase 12 最终验收。
+已完成：八大页面、四语言、搜索、阅读体验、灯箱/热力图/时间轴、PWA、SEO 与安全基线、首页二次元主视觉（打字机句子）。**等作者提供**：文章、摄影作品、音乐、首页插画。
 
 写文章：在 `src/content/blog/<语言>/<slug>.md` 新建文件，字段见 [数据模型](docs/architecture/data-models.md)。
 
@@ -28,6 +28,9 @@ npm run build           # 构建到 dist/
 npm run preview         # 预览构建产物
 npm run check:docs      # 文档链接与结构检查（CI 也会跑）
 npm run check:contrast  # 设计 token 对比度检查（CI 也会跑）
+npm run check:a11y      # 静态无障碍检查（需先 build，CI 也会跑）
+npm run check:links     # 站内链接检查（需先 build，CI 也会跑）
+npm run check:security  # 构建产物安全检查（需先 build，CI 也会跑）
 npm run check:i18n      # 构建产物的 lang/canonical/hreflang 校验（需先 build，CI 也会跑）
 ```
 

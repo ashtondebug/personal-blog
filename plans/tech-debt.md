@@ -18,7 +18,7 @@
 | ID | 事项 | 类型 | 影响面 | 何时必须解决 | 状态 | 关联 |
 | --- | --- | --- | --- | --- | --- | --- |
 | TD-01 | 站点名已定 `The Commons`（`src/config/site.ts`） | 待验证 | `site`、标题、OG、PWA `name`、logo | — | Closed（2026-11-26） | [R-01](../docs/risks-and-validation.md) |
-| TD-02 | 仓库名已定 `personal-blog`；`base` 尚未写入配置 | 债务 | 全站内链、评论 path、搜索索引、PWA `start_url` | Phase 1 创建配置时落地 | Open | [R-02](../docs/risks-and-validation.md) |
+| TD-02 | `base` 已写入 `astro.config.mjs`（`/personal-blog`），全站链接经 `localeUrl()` 生成 | 债务 | 全站内链、评论 path | — | Closed（Phase 1 完成，2026-11-26 复核于 Phase 12） | [R-02](../docs/risks-and-validation.md) |
 | TD-03 | 默认语言前缀已定（全部带前缀） | 待验证 | 全站 URL、评论 key | Phase 3 前 | Closed（2026-11-26，ADR-0008） | [R-03](../docs/risks-and-validation.md) |
 | TD-04 | 仓库可见性已定为 Public（Pages 可用） | 风险 | Pages 是否可用 | Phase 1 | Closed（2026-11-26） | [R-04](../docs/risks-and-validation.md) |
 | TD-05 | 尾斜杠策略已定（always + directory） | 待验证 | 内链一致性、评论 key | Phase 3 前 | Closed（2026-11-26，ADR-0008） | [R-05](../docs/risks-and-validation.md) |
@@ -35,7 +35,7 @@
 | TD-16 | "高级标签系统"语义未确认 | 待验证 | 标签模型与 UI | Phase 4 | Open | [需求 §3](../docs/product/requirements.md) |
 | TD-17 | 对比度已实测（两套主题全部 ≥4.5:1），并由 CI 拦截 | 债务 | 可用性与合规 | — | Closed（2026-11-26） | [配色](../docs/design/color-and-theme.md) |
 | TD-18 | 文档与实现同步尚无自动校验 | 债务 | 文档漂移 | Phase 12 前 | Open（当前仅链接检查） | [脚本](../scripts/check-docs.mjs) |
-| TD-19 | 站内链接检查工具未建立 | 债务 | 发布后 404 | Phase 6 前 | Open | [测试策略](../docs/engineering/testing-strategy.md) |
+| TD-19 | 站内链接检查已建立：`scripts/check-links.mjs`（978 条内部链接，CI 执行） | 债务 | 发布后 404 | — | Closed（2026-12-06，Phase 12） | [测试策略](../docs/engineering/testing-strategy.md) |
 | TD-20 | 评论数据备份/导出流程未建立 | 风险 | 数据丢失 | Phase 8 | Open | [Waline](../docs/integrations/waline.md) |
 | TD-21 | 内容页的语言切换尚未生效（缺 `translationKey` 派生数据） | 待验证 | 多语言文章切换、hreflang 部分存在场景 | Phase 4 | Closed（2026-11-26，`alternatePaths` + `buildTranslations`） | [路由与 i18n](../docs/architecture/routing-and-i18n.md) |
 | TD-22 | MDX 未接入（当前仅 `.md`） | 债务 | 文章内嵌组件的能力 | 需要组件化文章时（Phase 5/6） | Open | [内容架构](../docs/architecture/content-architecture.md) |

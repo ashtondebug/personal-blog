@@ -29,3 +29,7 @@ jobs:
         run: node scripts/check-i18n.mjs
       - name: 构建产物安全检查
         run: node scripts/check-security.mjs
+      - name: 静态无障碍检查
+        run: node scripts/check-a11y.mjs
+      - name: 站内链接检查
+        run: node scripts/check-links.mjs
