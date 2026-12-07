@@ -3,7 +3,8 @@
  * 设计 token 对比度检查（无第三方依赖）。
  *
  * 从 src/styles/tokens.css 读取浅色/深色两套灰阶，按 WCAG 2.x 公式计算对比度：
- * 正文与次要文字要求 ≥ 4.5:1，反白块要求 ≥ 4.5:1。
+ * 正文与次要文字要求 ≥ 4.5:1。
+ * 首页主视觉随主题切换（ADR-0011），两套主题分别校验。
  *
  * 用法：node scripts/check-contrast.mjs
  * 退出码：0 通过，1 有不达标组合。
@@ -81,13 +82,14 @@ const css = readFileSync(TOKENS_FILE, 'utf8');
 const lightBlock = readBlock(css, ':root');
 const darkBlock = readBlock(css, "[data-theme='dark']");
 if (!lightBlock || !darkBlock) {
-  console.error('无法从 tokens.css 找到 :root 或 [data-theme=\'dark\'] 变量块');
+  console.error("无法从 tokens.css 找到 :root 或 [data-theme='dark'] 变量块");
   process.exit(1);
 }
 
 const themes = [
   ['浅色', parseColors(lightBlock)],
-  ['深色', parseColors(darkBlock)],
+  // 深色块只覆盖部分 token，其余沿用 :root（CSS 变量本来就会继承）
+  ['深色', { ...parseColors(lightBlock), ...parseColors(darkBlock) }],
 ];
 
 const PAIRS = [
@@ -98,18 +100,21 @@ const PAIRS = [
   ['invert-text', 'invert-bg', '反白文字 / 反白底'],
 ];
 
-/** 首页主视觉与强调色：不随主题变化，只校验一次（ADR-0011） */
-const SHARED_PAIRS = [
+/**
+ * 首页主视觉：随主题切换（浅色浅白面板、深色深色面板），两套都校验。
+ * 强调色只作为底色使用（标签、CTA），因此只校验"色上的文字 / 强调色"。
+ */
+const HERO_PAIRS = [
   ['hero-text', 'hero-bg', '主视觉文字 / 主视觉底'],
   ['hero-muted', 'hero-bg', '主视觉次要文字 / 主视觉底'],
   ['accent-ink', 'accent', '强调色上的文字 / 强调色'],
-  ['accent', 'hero-bg', '强调色 / 主视觉底'],
 ];
 
 let failures = 0;
+
 for (const [themeName, colors] of themes) {
   console.log(`\n${themeName}主题`);
-  for (const [fg, bg, label] of PAIRS) {
+  for (const [fg, bg, label] of [...PAIRS, ...HERO_PAIRS]) {
     const fgColor = colors[fg];
     const bgColor = colors[bg];
     if (!fgColor || !bgColor) {
@@ -124,22 +129,6 @@ for (const [themeName, colors] of themes) {
       `  ${ok ? 'OK  ' : 'FAIL'} ${label}: ${ratio.toFixed(2)}:1 (${fgColor} on ${bgColor})`,
     );
   }
-}
-
-console.log('\n首页主视觉（不随主题变化）');
-const sharedColors = themes[0][1];
-for (const [fg, bg, label] of SHARED_PAIRS) {
-  const fgColor = sharedColors[fg];
-  const bgColor = sharedColors[bg];
-  if (!fgColor || !bgColor) {
-    console.log(`  ?  ${label}: 缺少 token --color-${fg} 或 --color-${bg}`);
-    failures += 1;
-    continue;
-  }
-  const ratio = contrast(fgColor, bgColor);
-  const ok = ratio >= MIN_TEXT;
-  if (!ok) failures += 1;
-  console.log(`  ${ok ? 'OK  ' : 'FAIL'} ${label}: ${ratio.toFixed(2)}:1 (${fgColor} on ${bgColor})`);
 }
 
 if (failures > 0) {

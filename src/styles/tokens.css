@@ -77,9 +77,25 @@
   /* 首页二次元主视觉专用（2026-11-26 用户明确同意：仅首页允许少量强调色，其余页面保持黑白灰） */
   --color-accent: #22d3ee;
   --color-accent-ink: #041018;
-  --color-hero-bg: #0e1116;
-  --color-hero-text: #f2f4f7;
-  --color-hero-muted: #d5dde8;
+  /* 主视觉随主题切换：浅色主题用浅白面板 + 深色文字 */
+  --color-hero-bg: #f3f5f8;
+  --color-hero-text: #12161c;
+  --color-hero-muted: #46505d;
+  --hero-scrim: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.85) 28%,
+      rgba(255, 255, 255, 0.7) 46%,
+      rgba(255, 255, 255, 0.42) 64%,
+      rgba(255, 255, 255, 0.12) 82%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
 
   /* 全站背景图上的磨砂玻璃层（ADR-0012）：透明度必须足够高，保证正文对比度 */
   --color-frost: rgba(255, 255, 255, 0.6);
@@ -104,6 +120,26 @@
   --color-frost: rgba(18, 18, 18, 0.72);
   --color-glass: rgba(18, 18, 18, 0.86);
   --color-glass-line: rgba(237, 237, 237, 0.12);
+
+  /* 深色主题下主视觉回到深底 + 浅字 */
+  --color-hero-bg: #0e1116;
+  --color-hero-text: #f2f4f7;
+  --color-hero-muted: #d5dde8;
+  --hero-scrim: linear-gradient(
+      100deg,
+      rgba(8, 12, 18, 0.92) 0%,
+      rgba(8, 12, 18, 0.86) 28%,
+      rgba(8, 12, 18, 0.7) 46%,
+      rgba(8, 12, 18, 0.4) 64%,
+      rgba(8, 12, 18, 0.12) 82%,
+      rgba(8, 12, 18, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 18, 0.18) 0%,
+      rgba(8, 12, 18, 0) 38%,
+      rgba(8, 12, 18, 0.26) 100%
+    );
 
   color-scheme: dark;
 }
