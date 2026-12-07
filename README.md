@@ -15,7 +15,7 @@
 
 ⚠️ **评论仍被阻塞**：`@waline/client <= 3.16.2` 存在 critical 存储型 XSS（GHSA-crj3-q72p-ggqm），无修复版本；评论服务端也未选型。两者应一起决策（[详情](plans/completed/011-phase-10-seo-privacy-security.md)）。
 
-已完成：八大页面、四语言、搜索、阅读体验、灯箱/热力图/时间轴、PWA、SEO 与安全基线、首页二次元主视觉（打字机句子）。**等作者提供**：文章、摄影作品、音乐、首页插画。
+已完成：八大页面、四语言、搜索、阅读体验、灯箱/热力图/时间轴、PWA、SEO 与安全基线、首页二次元主视觉（打字机句子）、**全站背景图 + 磨砂玻璃层**（[ADR-0012](docs/decisions/0012-site-background-frosted-glass.md)）。**等作者提供**：文章、摄影作品、音乐、首页插画及其余素材用途。
 
 写文章：在 `src/content/blog/<语言>/<slug>.md` 新建文件，字段见 [数据模型](docs/architecture/data-models.md)。
 

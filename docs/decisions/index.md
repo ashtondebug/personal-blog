@@ -20,6 +20,7 @@
 | [0009](./0009-markdown-pipeline-and-wiki-links.md) | 引入 `@astrojs/markdown-remark` 以支持 `[[双向链接]]` 插件 | Confirmed（Phase 5 定案） | 2026-11-26 |
 | [0010](./0010-comments-and-reactions.md) | 评论前端先就绪、服务端待定；点赞用 Waline `reaction`；评论 key 规则 | Confirmed（2026-11-26 用户确认） | 2026-11-26 |
 | [0011](./0011-home-hero-acg-style.md) | 首页二次元主视觉与"强调色"例外（仅首页） | Confirmed（2026-11-26 用户要求） | 2026-11-26 |
+| [0012](./0012-site-background-frosted-glass.md) | 全站背景图 + 磨砂玻璃层（参数、兜底、压缩器踩坑） | Confirmed（2026-12-07 作者提供素材） | 2026-12-07 |
 
 ## 2. 什么情况必须写 ADR
 

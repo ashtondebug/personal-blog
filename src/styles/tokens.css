@@ -81,6 +81,13 @@
   --color-hero-text: #f2f4f7;
   --color-hero-muted: #a9b4c2;
 
+  /* 全站背景图上的磨砂玻璃层（ADR-0012）：透明度必须足够高，保证正文对比度 */
+  --color-frost: rgba(255, 255, 255, 0.6);
+  --color-glass: rgba(255, 255, 255, 0.84);
+  --color-glass-line: rgba(26, 26, 26, 0.08);
+  --blur-frost: 12px;
+  --blur-glass: 14px;
+
   color-scheme: light;
 }
 
@@ -93,6 +100,10 @@
   --color-text: #ededed;
   --color-invert-bg: #ededed;
   --color-invert-text: #121212;
+
+  --color-frost: rgba(18, 18, 18, 0.72);
+  --color-glass: rgba(18, 18, 18, 0.86);
+  --color-glass-line: rgba(237, 237, 237, 0.12);
 
   color-scheme: dark;
 }

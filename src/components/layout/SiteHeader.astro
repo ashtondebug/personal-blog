@@ -77,7 +77,10 @@ const switchTarget = switchPath ?? navPath;
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background-color: var(--color-bg);
+    background-color: var(--color-glass);
+    /* 同上：未加前缀的声明放在最后，避免被压缩器当作重复项删掉 */
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(115%);
+    backdrop-filter: blur(var(--blur-glass)) saturate(115%);
     border-bottom: var(--line-hair) solid var(--color-line);
     font-family: var(--font-sans);
   }

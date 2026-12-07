@@ -131,6 +131,13 @@ const xDefaultHref = absolute(DEFAULT_LOCALE);
     </script>
   </head>
   <body data-pagefind-ignore={indexable ? undefined : ''}>
+    <div
+      class="site-bg"
+      aria-hidden="true"
+      style={`background-image: url('${import.meta.env.BASE_URL}images/bg.webp');`}
+    >
+    </div>
+    <div class="site-frost" aria-hidden="true"></div>
     <a class="skip-link" href="#main">{t(locale, 'skip.toContent')}</a>
     <SiteHeader
       locale={locale}

@@ -4,12 +4,42 @@ html {
   background-color: var(--color-bg);
 }
 
+/* 全站背景图（ADR-0012）：固定铺满，之上盖一层磨砂玻璃，内容再叠在上面 */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--color-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.site-frost {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-frost);
+  /* 顺序要紧：压缩器会把两者视为重复声明，未加前缀的那个必须最后写 */
+  -webkit-backdrop-filter: blur(var(--blur-frost)) saturate(115%);
+  backdrop-filter: blur(var(--blur-frost)) saturate(115%);
+  pointer-events: none;
+}
+
+/* 不支持 backdrop-filter 时退回更实的底色，保证可读性 */
+@supports not (backdrop-filter: blur(1px)) {
+  .site-frost {
+    background-color: var(--color-glass);
+  }
+}
+
 body {
   font-family: var(--font-serif);
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
   color: var(--color-text);
-  background-color: var(--color-bg);
+  /* 背景由 .site-bg + .site-frost 两层承担，body 保持透明才能透出磨砂层 */
+  background-color: transparent;
   transition: background-color var(--dur-base) var(--ease-standard),
     color var(--dur-base) var(--ease-standard);
 }
