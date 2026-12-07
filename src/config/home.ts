@@ -6,7 +6,7 @@
  *   export const HERO_IMAGE = 'images/home-hero.webp';
  * 留空时首页使用 CSS 绘制的几何主视觉（月牙 + 地平线 + 网点），不会出现破图。
  */
-export const HERO_IMAGE: string | undefined = undefined;
+export const HERO_IMAGE: string | undefined = 'images/hero.webp';
 
 /** 主视觉上的日文副标题（装饰用，不参与词典） */
 export const HERO_JP_LABEL = 'ザ・コモンズ';

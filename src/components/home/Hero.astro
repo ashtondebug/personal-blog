@@ -178,6 +178,9 @@ const heroSrc = HERO_IMAGE ? `${import.meta.env.BASE_URL}${HERO_IMAGE}` : undefi
   }
 
   .hero__image {
+    /* 槽位只有 min-height，height:100% 无法解析，用绝对定位保证真正铺满 */
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
