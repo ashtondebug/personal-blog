@@ -14,28 +14,7 @@ const { locale } = Astro.props;
 const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`);
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="hero__dots" aria-hidden="true"></div>
-
-  <div class="hero__content">
-    <p class="hero__eyebrow">
-      <span class="hero__tag">THE COMMONS</span>
-      <span class="hero__jp" lang="ja">{HERO_JP_LABEL}</span>
-    </p>
-
-    <h1 class="hero__title" id="hero-title">{SITE_NAME}</h1>
-    <Typewriter locale={locale} />
-
-    <div class="hero__actions">
-      <a class="hero__cta" href={localeUrl(locale, 'blog')}>
-        {t(locale, 'nav.blog')}
-        <span aria-hidden="true">→</span>
-      </a>
-      <a class="hero__ghost" href={localeUrl(locale, 'about')}>{t(locale, 'nav.about')}</a>
-    </div>
-  </div>
-
-  <div class="hero__art" aria-hidden="true" data-hero-art>
+  <div class="hero__media" aria-hidden="true">
     {
       heroImages.length > 0 ? (
         <div class="hero__slides" data-hero-slides data-interval={HERO_INTERVAL_MS}>
@@ -57,6 +36,26 @@ const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`)
         </div>
       )
     }
+    <div class="hero__scrim"></div>
+    <div class="hero__dots"></div>
+  </div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">
+      <span class="hero__tag">THE COMMONS</span>
+      <span class="hero__jp" lang="ja">{HERO_JP_LABEL}</span>
+    </p>
+
+    <h1 class="hero__title" id="hero-title">{SITE_NAME}</h1>
+    <Typewriter locale={locale} />
+
+    <div class="hero__actions">
+      <a class="hero__cta" href={localeUrl(locale, 'blog')}>
+        {t(locale, 'nav.blog')}
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="hero__ghost" href={localeUrl(locale, 'about')}>{t(locale, 'nav.about')}</a>
+    </div>
   </div>
 </section>
 
@@ -69,9 +68,7 @@ const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`)
   .hero {
     position: relative;
     overflow: hidden;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
+    min-height: clamp(20rem, 52vw, 30rem);
     padding: var(--space-12) var(--space-6);
     color: var(--color-hero-text);
     background-color: var(--color-hero-bg);
@@ -81,38 +78,64 @@ const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`)
     isolation: isolate;
   }
 
-  /* 背景：斜向速度线 + 顶部光晕 */
-  .hero__bg {
+  /* 铺满整个面板的插画层（轮播） */
+  .hero__media {
     position: absolute;
     inset: 0;
-    z-index: -2;
-    background-image:
-      repeating-linear-gradient(
-        115deg,
-        color-mix(in srgb, var(--color-accent) 10%, transparent) 0 1px,
-        transparent 1px 9px
-      ),
-      radial-gradient(120% 90% at 88% 8%, color-mix(in srgb, var(--color-accent) 34%, transparent) 0 24%, transparent 62%);
+    z-index: -1;
   }
 
-  /* 网点纸（漫画半调网点） */
+  .hero__slides {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 900ms var(--ease-standard);
+  }
+
+  .hero__image.is-active {
+    opacity: 1;
+  }
+
+  /* 暗角：左侧更深，保证文字可读；右侧保留画面 */
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(8, 12, 18, 0.95) 0%,
+      rgba(8, 12, 18, 0.88) 42%,
+      rgba(8, 12, 18, 0.62) 72%,
+      rgba(8, 12, 18, 0.35) 100%
+    );
+  }
+
+  /* 网点纸（漫画半调网点），叠在暗角之上、文字之下 */
   .hero__dots {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
     width: 46%;
-    z-index: -1;
-    opacity: 0.5;
+    opacity: 0.22;
     background-image: radial-gradient(var(--color-hero-muted) 1px, transparent 1.4px);
     background-size: 10px 10px;
     mask-image: linear-gradient(100deg, #000 0%, transparent 78%);
   }
 
   .hero__content {
+    position: relative;
     display: grid;
     gap: var(--space-4);
     align-content: center;
-    max-width: 34rem;
+    max-width: 36rem;
+    min-height: inherit;
   }
 
   .hero__eyebrow {
@@ -184,34 +207,6 @@ const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`)
     border-color: var(--color-hero-text);
   }
 
-  /* 主视觉右侧：图片槽位（作者提供素材后自动替换） */
-  .hero__art {
-    position: relative;
-    min-height: 14rem;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-  }
-
-  .hero__slides {
-    position: absolute;
-    inset: 0;
-  }
-
-  .hero__image {
-    /* 槽位只有 min-height，height:100% 无法解析，用绝对定位保证真正铺满 */
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 900ms var(--ease-standard);
-  }
-
-  .hero__image.is-active {
-    opacity: 1;
-  }
-
   /* 未提供素材时的几何主视觉：月牙 + 地平线 */
   .hero__placeholder {
     position: absolute;
@@ -243,13 +238,23 @@ const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`)
 
   @media (min-width: 900px) {
     .hero {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      align-items: stretch;
       padding: var(--space-16) var(--space-12);
     }
+  }
 
-    .hero__art {
-      min-height: 18rem;
+  /* 窄屏改为竖向暗角：上方深、下方也压住，避免文字落在亮处 */
+  @media (max-width: 720px) {
+    .hero__scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(8, 12, 18, 0.92) 0%,
+        rgba(8, 12, 18, 0.8) 58%,
+        rgba(8, 12, 18, 0.9) 100%
+      );
+    }
+
+    .hero__dots {
+      width: 80%;
     }
   }
 
@@ -261,6 +266,10 @@ const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`)
 
     .hero__cta:hover {
       transform: none;
+    }
+
+    .hero__image {
+      transition: none;
     }
   }
 </style>
