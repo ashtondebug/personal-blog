@@ -1,6 +1,6 @@
 ---
 import { SITE_NAME } from '../../config/site';
-import { HERO_IMAGE, HERO_JP_LABEL } from '../../config/home';
+import { HERO_IMAGES, HERO_INTERVAL_MS, HERO_JP_LABEL } from '../../config/home';
 import { localeUrl } from '../../i18n/url';
 import { t } from '../../i18n/ui';
 import type { Locale } from '../../i18n/config';
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const heroSrc = HERO_IMAGE ? `${import.meta.env.BASE_URL}${HERO_IMAGE}` : undefined;
+const heroImages = HERO_IMAGES.map((src) => `${import.meta.env.BASE_URL}${src}`);
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true"></div>
@@ -35,10 +35,21 @@ const heroSrc = HERO_IMAGE ? `${import.meta.env.BASE_URL}${HERO_IMAGE}` : undefi
     </div>
   </div>
 
-  <div class="hero__art" aria-hidden="true">
+  <div class="hero__art" aria-hidden="true" data-hero-art>
     {
-      heroSrc ? (
-        <img class="hero__image" src={heroSrc} alt="" loading="eager" decoding="async" />
+      heroImages.length > 0 ? (
+        <div class="hero__slides" data-hero-slides data-interval={HERO_INTERVAL_MS}>
+          {heroImages.map((src, index) => (
+            <img
+              class:list={['hero__image', { 'is-active': index === 0 }]}
+              src={src}
+              alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              data-hero-slide
+            />
+          ))}
+        </div>
       ) : (
         <div class="hero__placeholder">
           <span class="hero__moon"></span>
@@ -48,6 +59,10 @@ const heroSrc = HERO_IMAGE ? `${import.meta.env.BASE_URL}${HERO_IMAGE}` : undefi
     }
   </div>
 </section>
+
+<script>
+  import '../../scripts/hero-slides';
+</script>
 
 <style>
   /* 二次元主视觉：仅在首页出现；全站其余部分保持黑白灰（ADR-0011） */
@@ -177,6 +192,11 @@ const heroSrc = HERO_IMAGE ? `${import.meta.env.BASE_URL}${HERO_IMAGE}` : undefi
     overflow: hidden;
   }
 
+  .hero__slides {
+    position: absolute;
+    inset: 0;
+  }
+
   .hero__image {
     /* 槽位只有 min-height，height:100% 无法解析，用绝对定位保证真正铺满 */
     position: absolute;
@@ -184,6 +204,12 @@ const heroSrc = HERO_IMAGE ? `${import.meta.env.BASE_URL}${HERO_IMAGE}` : undefi
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 900ms var(--ease-standard);
+  }
+
+  .hero__image.is-active {
+    opacity: 1;
   }
 
   /* 未提供素材时的几何主视觉：月牙 + 地平线 */

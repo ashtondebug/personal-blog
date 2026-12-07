@@ -52,8 +52,8 @@
 | TD-33 | 首页主视觉插画已接入：`public/images/hero.webp`（森林场景，1600×1028，142 KB，sharp 压缩） | 待验证 | 首页二次元观感 | — | Closed（2026-12-07） | [Phase 10 报告](./completed/010-homepage-acg-style.md) |
 | TD-34 | `npm audit` 在本机镜像不可用，需显式指定官方 registry；未进 CI | 债务 | 依赖安全可观测性 | 建立 CI 审计时（可容忍失败或换镜像） | Open | [依赖策略](../docs/engineering/dependency-policy.md) |
 | TD-35 | **Waline 客户端 critical 存储型 XSS，无修复版本**（GHSA-crj3-q72p-ggqm） | 风险 | 评论启用后的访问者安全 | **启用评论前必须解决** | Open（阻塞） | [Phase 10 报告](./completed/011-phase-10-seo-privacy-security.md) |
-| TD-36 | 素材版权归属待作者确认（动漫壁纸多为第三方作品）；其中 `image_4536…jpg` 带第三方水印，不建议上线 | 风险 | 公开站点的版权与观感 | 正式上线前 | Open | [ADR-0012](../docs/decisions/0012-site-background-frosted-glass.md) |
-| TD-37 | 其余 6 张素材用途未定（首页主视觉 / 插图 / 图集），仅背景图已接入 | 待验证 | 首页视觉与素材使用 | 作者确认用途后 | Open | [ADR-0012](../docs/decisions/0012-site-background-frosted-glass.md) |
+| TD-36 | 素材版权：作者已明确"照常使用，版权由作者确认"，风险转为作者承担（含可识别 IP 与水印图） | 风险 | 公开站点版权 | — | Closed（2026-12-07 作者确认） | [ADR-0012](../docs/decisions/0012-site-background-frosted-glass.md) |
+| TD-37 | 其余素材用途已定：全部进首页主视觉方图轮播（2026-12-07 作者指定） | 待验证 | 首页视觉 | — | Closed（2026-12-07） | [ADR-0012](../docs/decisions/0012-site-background-frosted-glass.md) |
 
 ## 3. 维护规则
 

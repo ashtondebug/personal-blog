@@ -1,12 +1,23 @@
 /**
  * 首页专用配置。
  *
- * HERO_IMAGE：首页主视觉的背景插画（二次元素材由作者提供后填写）。
- * 建议放在 `public/images/` 下，值写相对站点根的路径（会自动加 base），例如：
- *   export const HERO_IMAGE = 'images/home-hero.webp';
- * 留空时首页使用 CSS 绘制的几何主视觉（月牙 + 地平线 + 网点），不会出现破图。
+ * HERO_IMAGES：首页主视觉方图里的插画轮播（作者 2026-12-07 指定：素材全部放进这一块）。
+ * - 值写相对站点根的路径（组件会自动加 base），文件放 `public/images/hero/`。
+ * - 顺序即播放顺序；第一张是首屏立即加载的图，其余按需预取。
+ * - 数组为空时回落到 CSS 几何主视觉（月牙 + 地平线），不会出现破图。
+ * - 轮播会遵守 `prefers-reduced-motion`：偏好减少动效时只显示第一张。
  */
-export const HERO_IMAGE: string | undefined = 'images/hero.webp';
+export const HERO_IMAGES: string[] = [
+  'images/hero/forest.webp',
+  'images/hero/city.webp',
+  'images/hero/sea.webp',
+  'images/hero/boy-sun.webp',
+  'images/hero/boy-bed.webp',
+  'images/hero/doraemon.webp',
+];
+
+/** 轮播间隔（毫秒）；太短会干扰阅读，太长又像没动 */
+export const HERO_INTERVAL_MS = 6500;
 
 /** 主视觉上的日文副标题（装饰用，不参与词典） */
 export const HERO_JP_LABEL = 'ザ・コモンズ';

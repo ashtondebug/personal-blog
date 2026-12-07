@@ -34,7 +34,19 @@
 3. 音频文件**不预加载**，仅在用户点击播放时请求。
 4. 若超出预算 → 改外置存储，但这需要用户重新确认"本地资源"的要求（不得自行变更需求）。
 
-**已接入的素材（2026-12-07）**：`public/images/bg.webp`（1920×1080，118 KB）作为全站背景，配合磨砂玻璃层，见 [ADR-0012](../decisions/0012-site-background-frosted-glass.md)。注意源文件名是 `背景.jpg`，实际字节是 **WebP** —— 入库前必须按真实格式改名，否则浏览器按扩展名解码会失败。
+**已接入的素材（2026-12-07）**：
+
+| 文件 | 尺寸 | 体积 | 用途 |
+| --- | --- | --- | --- |
+| `public/images/bg.webp` | 1920×1080 | 118 KB | 全站背景（磨砂层之下，[ADR-0012](../decisions/0012-site-background-frosted-glass.md)） |
+| `public/images/hero/forest.webp` | 1000×643 | 72 KB | 首页方图第 1 张（首屏立即加载） |
+| `public/images/hero/city.webp` | 1000×563 | 69 KB | 轮播 |
+| `public/images/hero/sea.webp` | 1000×563 | 36 KB | 轮播 |
+| `public/images/hero/boy-sun.webp` | 1000×562 | 34 KB | 轮播 |
+| `public/images/hero/boy-bed.webp` | 1000×562 | 34 KB | 轮播（含第三方水印，作者已确认使用） |
+| `public/images/hero/doraemon.webp` | 1000×529 | 92 KB | 轮播（可识别 IP，作者已确认使用） |
+
+轮播图全部由 `sharp` 从原始素材压到 1000px 宽、WebP q78；首屏只加载第一张，其余在 `load` 后预取。注意源文件名是 `背景.jpg`，实际字节是 **WebP** —— 入库前必须按真实格式改名，否则浏览器按扩展名解码会失败。
 
 **实现现状（Phase 7）**：播放器已就绪但**未启用**——`src/config/music.ts` 的曲目表为空时不会渲染任何播放器 UI；`public/music/` 已建目录占位。作者提供音频后，把文件放入该目录并在曲目表登记即可，无需改组件。体积预算待文件到位后实测（TD-11）。
 
