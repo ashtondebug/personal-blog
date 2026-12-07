@@ -79,7 +79,7 @@
   --color-accent-ink: #041018;
   --color-hero-bg: #0e1116;
   --color-hero-text: #f2f4f7;
-  --color-hero-muted: #a9b4c2;
+  --color-hero-muted: #d5dde8;
 
   /* 全站背景图上的磨砂玻璃层（ADR-0012）：透明度必须足够高，保证正文对比度 */
   --color-frost: rgba(255, 255, 255, 0.6);

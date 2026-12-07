@@ -68,7 +68,7 @@ CSS 自定义属性，语义优先于外观：
 | `--color-accent-ink` | `#041018` | 强调色上的文字 |
 | `--color-hero-bg` | `#0e1116` | 主视觉底色 |
 | `--color-hero-text` | `#f2f4f7` | 主视觉正文 |
-| `--color-hero-muted` | `#a9b4c2` | 主视觉次要文字 |
+| `--color-hero-muted` | `#d5dde8` | 主视觉次要文字（亮图底也需可读，2026-12-07 提亮） |
 
 背景与玻璃层（ADR-0012，全站）：
 
