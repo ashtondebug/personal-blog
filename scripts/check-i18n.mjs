@@ -102,8 +102,9 @@ for (const section of SECTIONS) {
     for (const other of LOCALES) {
       if (other.code === locale.code) continue;
       const expectedHref = `${BASE}/${pagePath(other.code, section)}`;
-      if (!html.includes(`href="${expectedHref}"`)) {
-        fail(`${tag}: 语言切换缺少到 ${other.code} 同一版块的链接（${expectedHref}）`);
+      // 语言切换是下拉菜单：目标地址可能写在 option 的 value 上（<noscript> 里才是 href）
+      if (!html.includes(`href="${expectedHref}"`) && !html.includes(`value="${expectedHref}"`)) {
+        fail(`${tag}: 语言切换缺少到 ${other.code} 同一版块的入口（${expectedHref}）`);
       }
     }
 
@@ -123,7 +124,7 @@ for (const section of SECTIONS) {
     }
 
     // 哨兵路径绝不允许泄漏到链接里（曾因 404 的 navPath 与状态切换路径耦合而出现）
-    const leaked = html.match(/href="[^"]*__[^"]*"/);
+    const leaked = html.match(/href="[^"]*__[^"]*"/) ?? html.match(/value="[^"]*__[^"]*"/);
     if (leaked) {
       fail(`${tag}: 链接中出现内部哨兵路径 ${leaked[0]}`);
     }

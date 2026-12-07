@@ -70,7 +70,7 @@ URL 生成统一使用 `src/i18n/url.ts` 的 `localeUrl(locale, path?)`（内部
 ### 5.1 实现（Phase 3）
 
 - `BaseLayout` 接收 `path`（版块路径，不含语言段）与 `availableLocales`；`SiteHeader` → `LanguageSwitcher` 用同一 `path` 生成其他语言的同一版块链接，**不会退回首页**。
-- 当前语言项用 `aria-current="true"`（语言这一组的当前项）；导航当前版块用 `aria-current="page"`，全页**只有一个** `aria-current="page"`，便于自动化校验。
+- 切换器是**原生下拉菜单**：每个 `<option>` 的 `value` 就是目标地址（构建期用 `localeUrl` 生成，已带 base 与语言段），选中即跳转；当前语言 `selected`，不存在的语言 `disabled` 且 `value` 为空（不指向任何回退页面）。无 JS 时下拉框被 CSS 隐藏，改用 `<noscript>` 里的链接列表。导航当前版块仍用 `aria-current="page"`，全页**只有一个**，便于自动化校验。
 - `availableLocales` 缺省为全部语言（站点级页面）；内容页在 Phase 4 接入后按 `translationKey` 分组传入，不存在的语言渲染为不可用文本。
 - 校验脚本 `scripts/check-i18n.mjs` 会检查"其他语言的切换链接指向同一版块"。
 

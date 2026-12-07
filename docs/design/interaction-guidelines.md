@@ -76,7 +76,7 @@
 | 交互 | 状态 | 说明 |
 | --- | --- | --- |
 | 主题三态切换 | ✅ 已实现 | `src/scripts/theme.ts` + `ThemeToggle.astro`；无 JS 时按钮隐藏 |
-| 语言切换 | ✅ 已实现 | 当前语言 `aria-current`，其他带 `hreflang`；不可用语言弱化显示 |
+| 语言切换 | ✅ 已实现 | 原生 `<select>` 下拉菜单：选中即跳转；当前语言 `selected`，无译版语言 `disabled` 且不带地址；无 JS 时隐藏下拉框、由 `<noscript>` 链接列表承担 |
 | 跳至正文 | ✅ 已实现 | `.skip-link`，仅键盘聚焦时出现 |
 | 焦点环 | ✅ 已实现 | 全局 `:focus-visible` 2px 描边 |
 | 减少动效 | ✅ 已实现 | `reset.css` 内全局 `prefers-reduced-motion` 降级 |

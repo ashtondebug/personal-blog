@@ -107,7 +107,7 @@ CSS 自定义属性，语义优先于外观：
 | Header / Nav | 主导航、语言切换、主题切换、搜索入口 | 默认 / 滚动收缩 / 移动抽屉打开 |
 | Footer | 站点信息、板块入口、Guestbook | — |
 | ThemeToggle | 三态切换 | light / dark / system |
-| LanguageSwitcher | 语言切换 | 有该语言版本 / 无版本（禁用+提示） |
+| LanguageSwitcher | 语言切换（原生 `<select>`） | 当前语言 / 有译版 / 无译版（`disabled` 且无地址）；无 JS 时退化为链接列表 |
 | SearchOverlay | 搜索浮层与结果 | 空 / 加载 / 有结果 / 无结果 / 错误 |
 | PostCard | 文章条目 | 列表 / 网格 / 杂志三种变体 |
 | ViewSwitcher | 列表视图切换 | 三态选中 |

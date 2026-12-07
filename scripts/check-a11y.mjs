@@ -88,13 +88,15 @@ for (const file of walk(DIST)) {
     }
   }
 
-  // 7. 表单控件要有标签（hidden 除外）
-  for (const match of html.matchAll(/<input\b[^>]*>/g)) {
+  // 7. 表单控件要有可访问名称（hidden 除外）：aria-label 或 <label for="id">
+  const hasLabelFor = (id) => new RegExp(`<label[^>]*\\sfor="${id}"`).test(html);
+  for (const match of html.matchAll(/<(input|select|textarea)\b[^>]*>/g)) {
     const tag = match[0];
     if (/type="hidden"/.test(tag)) continue;
-    if (!/\saria-label="[^"]+"/.test(tag) && !/\sid="[^"]+"/.test(tag)) {
-      fail(`输入框缺少可访问名称：${tag.slice(0, 80)}`);
-    }
+    if (/\saria-label="[^"]+"/.test(tag)) continue;
+    const id = tag.match(/\sid="([^"]+)"/)?.[1];
+    if (id && hasLabelFor(id)) continue;
+    fail(`表单控件缺少可访问名称：${tag.slice(0, 80)}`);
   }
 
   // 8. 重复 id

@@ -16,46 +16,100 @@ interface Props {
 const { locale, path = '', alternatePaths, availableLocales } = Astro.props;
 const available = availableLocales ?? LOCALES.map((item) => item.code);
 
-const links = LOCALES.map((item) => ({
+const options = LOCALES.map((item) => ({
   code: item.code,
   label: item.label,
   htmlLang: item.htmlLang,
   href: localeUrl(item.code, alternatePaths?.[item.code] ?? path),
   current: item.code === locale,
-  // 不存在的语言版本不生成可点击链接（禁止伪翻译入口）
+  // 不存在的语言版本不可选（禁止伪翻译入口）
   available: available.includes(item.code),
 }));
 ---
-<nav class="lang" aria-label={t(locale, 'lang.label')}>
-  <ul role="list" class="lang__list">
+<div class="lang u-sans">
+  <label class="u-visually-hidden" for="lang-select">{t(locale, 'lang.label')}</label>
+  <select
+    id="lang-select"
+    class="lang__select"
+    data-lang-select
+    aria-label={t(locale, 'lang.label')}
+  >
     {
-      links.map((item) => (
-        <li>
-          {item.current ? (
-            <span class="lang__item lang__item--current" aria-current="true">
-              {item.label}
-            </span>
-          ) : item.available ? (
-            <a class="lang__item" href={item.href} hreflang={item.htmlLang} lang={item.htmlLang}>
-              {item.label}
-            </a>
-          ) : (
-            <span class="lang__item lang__item--unavailable" aria-disabled="true">
-              {item.label}
-            </span>
-          )}
-        </li>
+      options.map((item) => (
+        <option
+          value={item.available || item.current ? item.href : ''}
+          selected={item.current}
+          disabled={!item.available && !item.current}
+          lang={item.htmlLang}
+          hreflang={item.htmlLang}
+        >
+          {item.label}
+        </option>
       ))
     }
-  </ul>
-</nav>
+  </select>
+
+  <noscript>
+    <ul role="list" class="lang__fallback">
+      {
+        options
+          .filter((item) => !item.current)
+          .map((item) => (
+            <li>
+              {item.available ? (
+                <a href={item.href} hreflang={item.htmlLang} lang={item.htmlLang}>
+                  {item.label}
+                </a>
+              ) : (
+                <span aria-disabled="true">{item.label}</span>
+              )}
+            </li>
+          ))
+      }
+    </ul>
+  </noscript>
+</div>
+
+<script>
+  import '../../scripts/lang-select';
+</script>
 
 <style>
   .lang {
+    display: flex;
+    align-items: center;
     font-family: var(--font-sans);
   }
 
-  .lang__list {
+  .lang__select {
+    min-height: 2.75rem;
+    padding: var(--space-1) var(--space-2);
+    font-family: inherit;
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-muted);
+    background-color: var(--color-bg);
+    border: var(--line-hair) solid var(--color-line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .lang__select:hover {
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .lang__select:focus-visible {
+    outline: var(--line-bold) solid currentColor;
+    outline-offset: 1px;
+  }
+
+  /* 无 JS 时下拉框无法跳转，隐藏它，改由 noscript 的链接列表承担 */
+  :global(html:not(.js) .lang__select) {
+    display: none;
+  }
+
+  .lang__fallback {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-3);
@@ -63,27 +117,14 @@ const links = LOCALES.map((item) => ({
     letter-spacing: var(--tracking-wide);
   }
 
-  .lang__item {
-    display: inline-block;
-    padding-block: var(--space-1);
-    text-decoration: none;
+  .lang__fallback a {
     color: var(--color-muted);
-    white-space: nowrap;
+    text-decoration: none;
   }
 
-  a.lang__item:hover {
+  .lang__fallback a:hover {
     color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-
-  .lang__item--current {
-    color: var(--color-text);
-    font-weight: 600;
-  }
-
-  .lang__item--unavailable {
-    opacity: 0.4;
-    cursor: not-allowed;
   }
 </style>

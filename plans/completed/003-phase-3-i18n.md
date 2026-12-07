@@ -53,6 +53,10 @@
 - **`hreflang` 只在页面语言存在时输出**——内容页的"部分语言"场景要等 Phase 4 才有真实数据。
 - 404 的语言检测只覆盖四种本站语言；其他语言回落到浏览器判断，再回落默认语言。
 
+
+## 变更记录
+
+- **2026-12-07：语言切换器改为下拉菜单。** 由链接列表改为原生 `<select>`：alue 即目标地址，选中即跳转；当前语言 selected，无译版语言 disabled 且不写地址（避免指向回退页面）。无 JS 时下拉框隐藏、由 `<noscript>` 链接列表承担。同步更新 check-i18n（接受 option value 作为语言入口证据）与 check-a11y（select/	extarea 必须有可访问名称）。
 ## 6. 下一阶段
 
 Phase 4（内容模型与 Markdown 管理）：`src/content.config.ts`、五个集合的 zod schema、语言目录约定、派生数据（分类/标签/年份/阅读时间/反向链接）、`translationKey` 一致性校验。
